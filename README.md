@@ -65,7 +65,7 @@ OLLAMA_BASE_URL=http://localhost:11434 OLLAMA_MODEL=dengcao/Qwen3-Reranker-8B:Q5
 
 # Use pm2 to start the service with auto-restart on boot
 npm install -g pm2
-pm2 start npm --name "ollama-rerank-adapter" --start 
+pm2 start npm --name "ollama-rerank-adapter" -- start 
 pm2 save
 pm2 startup
 ```
