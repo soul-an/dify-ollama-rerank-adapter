@@ -1,5 +1,12 @@
+/**
+ * Ollama Rerank 适配器服务
+ */
 import express from 'express';
 import cors from 'cors';
+import dotenv from 'dotenv';
+
+// 加载.env中的环境变量
+dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 11435;

@@ -27,7 +27,6 @@ lerna-debug.log*
 *.sublime-workspace
 
 # Environment
-.env
 .env.local
 .env.*.local
 

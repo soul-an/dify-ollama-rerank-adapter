@@ -1,8 +1,13 @@
 /**
  * Ollama Rerank 适配器测试脚本
  */
+import dotenv from 'dotenv';
 
-const API_URL = 'http://localhost:11435/api/rerank';
+// 加载.env中的环境变量
+dotenv.config();
+
+const API_URL = 'http://localhost:' + (process.env.PORT || 11435) + '/api/rerank';
+const DEFAULT_MODEL = process.env.OLLAMA_MODEL || 'dengcao/Qwen3-Reranker-8B:Q5_K_M';
 
 async function testRerank() {
   console.log('🧪 开始测试 Rerank API...\n');
@@ -17,7 +22,8 @@ async function testRerank() {
       '深度学习使用神经网络来模拟人脑的工作方式，是现代AI的核心技术。'
     ],
     top_n: 3,
-    model: 'dengcao/Qwen3-Reranker-8B:Q5_K_M'
+    //model: 'dengcao/Qwen3-Reranker-8B:Q5_K_M'
+    model: DEFAULT_MODEL
   };
 
   console.log('📤 请求数据:');
@@ -51,7 +57,12 @@ async function testRerank() {
     console.log('📊 排序结果分析:');
     result.results.forEach((item, idx) => {
       console.log(`\n${idx + 1}. [原始索引: ${item.index}] 相关性分数: ${item.relevance_score.toFixed(4)}`);
-      console.log(`   文档: ${item.document.text}`);
+      //console.log(`   文档: ${item.document.text}`);
+      if (item.document) {
+        console.log(`   文档: ${item.document.text}`);
+      } else {
+        console.log(`   文档: ${item.text}`);
+      }
     });
 
     console.log('\n' + '='.repeat(60));
@@ -66,7 +77,8 @@ async function testRerank() {
     console.error(error.message);
     console.error('\n💡 请确保:');
     console.error('   1. Ollama 服务正在运行 (ollama serve)');
-    console.error('   2. 已安装所需模型 (ollama pull dengcao/Qwen3-Reranker-8B:Q5_K_M)');
+    //console.error('   2. 已安装所需模型 (ollama pull dengcao/Qwen3-Reranker-8B:Q5_K_M)');
+    console.error(`   2. 已安装所需模型 (ollama pull ${DEFAULT_MODEL})`);
     console.error('   3. Rerank 适配器服务正在运行 (npm start)');
     process.exit(1);
   }
@@ -76,7 +88,8 @@ async function testHealth() {
   console.log('🏥 测试健康检查端点...\n');
   
   try {
-    const response = await fetch('http://localhost:11435/health');
+    // const response = await fetch('http://localhost:11435/health');
+    const response = await fetch('http://localhost:' + (process.env.PORT || 11435) + '/health');
     const result = await response.json();
     
     console.log('✅ 健康检查通过:');
